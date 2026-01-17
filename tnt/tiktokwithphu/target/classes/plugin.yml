@@ -1,0 +1,14 @@
+name: TikTokWithPhu
+version: 1.0
+main: com.tiktoklive.withphu.Plugin
+api-version: '1.20'
+author: Phu
+
+commands:
+  xacnhankey:
+    description: Xác nhận license key
+    usage: /xacnhankey <key>
+    permission: op
+  reloadsound:
+    description: Reset like counter
+    permission: op
