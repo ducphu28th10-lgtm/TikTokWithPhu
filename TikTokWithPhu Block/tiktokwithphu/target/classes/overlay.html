@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win Counter</title>
+    <style>
+        /* Font chữ Minecraft hoặc đậm */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: transparent; /* Nền trong suốt để đè lên game */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: left; /* Căn trái hoặc center tùy bạn */
+            align-items: top;
+            font-family: 'Press Start 2P', cursive, sans-serif;
+        }
+
+        .win-container {
+            background: rgba(0, 0, 0, 0.6); /* Nền đen mờ */
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 3px solid #ffd700; /* Viền vàng */
+            color: white;
+            font-size: 35px;
+            text-shadow: 2px 2px 0px #000;
+            margin: 20px;
+        }
+
+        #win-text {
+            color: #ffd700; /* Màu vàng kim */
+            font-weight: bold;
+        }
+        
+        .label {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="win-container">
+        <span id="win-text">0</span><span class="label">/10 WIN</span>
+    </div>
+
+    <script>
+        // Hàm cập nhật dữ liệu liên tục
+        function updateData() {
+            fetch('/api/data')
+                .then(response => response.json())
+                .then(data => {
+                    const winElement = document.getElementById('win-text');
+                    winElement.innerText = data.wins;
+                    
+                    // Đổi màu nếu âm hoặc đạt mục tiêu
+                    if (data.wins < 0) {
+                        winElement.style.color = "#ff4444"; // Màu đỏ nếu âm
+                    } else if (data.wins >= data.target) {
+                        winElement.style.color = "#00ff00"; // Màu xanh nếu thắng
+                    } else {
+                        winElement.style.color = "#ffd700"; // Màu vàng bình thường
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Cập nhật mỗi 1 giây (1000ms)
+        setInterval(updateData, 1000);
+        updateData(); // Chạy ngay lần đầu
+    </script>
+
+</body>
+</html>
